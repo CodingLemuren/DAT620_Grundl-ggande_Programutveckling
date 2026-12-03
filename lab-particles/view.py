@@ -19,7 +19,7 @@ def move_oval_to(canvas, o, u1,u2):
     canvas.coords(o, u1_canvas.x, u1_canvas.y, u2_canvas.x, u2_canvas.y)
 
 def create_oval(canvas, particle):
-    o = canvas.create_oval(0,0,0,0, fill="blue")
+    o = canvas.create_oval(0,0,0,0, fill="pink")
     move_oval_to(canvas, o, particle.bounding_box()[0], particle.bounding_box()[1])
     return o
 
@@ -32,6 +32,7 @@ def simulation_loop(f, timestep, particles):
     while True:
         f(timestep, particles)
         gravitational_force(timestep,particles,150)
+        collision(timestep,particles,50000000)
         for i, particle in enumerate(particles):
             particle.inertial_move(timestep)
             move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])

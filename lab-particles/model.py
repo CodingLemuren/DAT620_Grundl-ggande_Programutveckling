@@ -69,6 +69,22 @@ def gravitational_force(dt, particles, G):
 				force = force + f_2
 		particle_1.apply_force(dt, force)
 
+def collision(dt, particles, k):
+	for particle_1 in particles:
+		force = Vec(0,0)
+		for particle_2 in particles:			
+			if particle_1 != particle_2:
+				R1 = particle_1.radius
+				R2 = particle_2.radius
+				x1 = particle_1.position
+				x2 = particle_2.position
+				r = (x2-x1).norm()
+				if r < (R1+R2):
+					eigen_v = (1/r)*(x1-x2)
+					f = k*(R1 + R2 - r)
+					force = force + f*eigen_v
+		particle_1.apply_force(dt,force)
+
 def wall_force(dt, particles, k, n, a):
 	for particle in particles:
 		d = dot(particle.position-a,n)

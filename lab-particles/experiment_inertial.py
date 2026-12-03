@@ -8,16 +8,16 @@ for i in range(n):
     u = Vec(math.cos(theta),math.sin(theta))
     pos = 10 * u
     vel = -1 * u 
-    particles.append(Particle(1,pos,vel,0.2))
+    particles.append(Particle(1,pos,vel,0.5))
 
 def no_force(dt,particles):
     pass
 
 def combined_walls(dt, particles):
-    k = 100.0
+    k = 150
     #left, top, right, bottom
-    a = [Vec(-8,0), Vec(0,8), Vec(8,0),  Vec(0,-8)]
-    n = [Vec(10,0),  Vec(0,-10), Vec(-10,0), Vec(0,10)]
+    a = [Vec(-2,0), Vec(0,2), Vec(2,0),  Vec(0,-2)]
+    n = [Vec(2,0),  Vec(0,-2), Vec(-2,0), Vec(0,2)]
 
     """  a_left,n_left = Vec(-8,0), Vec(2,0)
     a_top,n_top = Vec(0,8), Vec(0,-2)
