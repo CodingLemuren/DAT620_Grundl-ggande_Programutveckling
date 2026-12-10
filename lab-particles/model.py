@@ -83,14 +83,18 @@ class Spring:
 	def capture_particles(self, particles):
 		x1 = self.particle_1.position
 		x2 = self.particle_2.position
+
 		midpoint = (1/2)*(x1 + x2)
-		normal_vector = Vec((x1 - x2).x, (-1)*(x1 - x2).y)
+		normal_vector = Vec((x1 - x2).y, (-1)*(x1 - x2).x)
+
 		for particle in particles:
 			if particle != self.particle_1 and particle != self.particle_2:
-				distance = dot(particle.position - midpoint, normal_vector)
-				if abs(distance) <= 0.05:
+				distance_orth = dot(particle.position - midpoint, normal_vector)
+				distance_from = (particle.position - midpoint).norm()
+				ok_distance_from = (x1-midpoint).norm()
+				if abs(distance_orth) <= 0.05 and distance_from < ok_distance_from:
 					particle.status = False
-					
+
 		
 def gravitational_force(dt, particles, G):
 	for particle_1 in particles:

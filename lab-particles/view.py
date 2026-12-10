@@ -3,10 +3,6 @@ from model import *
 import time
 
 
-
-# Task (7/12): Draw on canvas
-
-# Task (8/12): Define a new function 
 def to_canvas_coords(canvas, u):
     canvas_u = (canvas.winfo_reqheight()/20)*(u)
     canvas_u.y = (-1)*canvas_u.y + (canvas.winfo_reqheight()/2)
@@ -27,7 +23,8 @@ def create_line(canvas, spring):
     line = canvas.create_line(spring.particle_1.position.x, spring.particle_1.position.y,
                     spring.particle_2.position.x, spring.particle_2.position.y, width=5)
     return line
-   
+
+
 
 def simulation_loop(f, timestep, particles):
     ovals = []
@@ -44,6 +41,7 @@ def simulation_loop(f, timestep, particles):
     line = create_line(canvas, test_spring)
     previous_time = time.time()
 
+
     while True:
 
         #Forces are applied
@@ -56,10 +54,13 @@ def simulation_loop(f, timestep, particles):
         test_spring.capture_particles(particles)
 
         for i, particle in enumerate(particles):
+            particle.inertial_move(timestep)
             if not particle.status:
                 particles.remove(particle)
-            particle.inertial_move(timestep)
-            move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])
+                canvas.delete(ovals[i])
+                del ovals[i]
+            else:
+                move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])
 
         
         
@@ -78,35 +79,3 @@ def simulation_loop(f, timestep, particles):
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
-
-
-""" for n in range(5):
-  particle = Particle(0, Vec(n,n), Vec(0,0), 0.2)
-  create_oval(canvas, particle)
-  canvas.update()
-  time.sleep(1)
-
-input() """
-""" vector1 = Vec(-10,10)
-vector2 = Vec(2,4)
-part_u = Particle(5,vector1,vector2,2)
-topl, botr = part_u.bounding_box()
-topl_c = to_canvas_coords(canvas, topl)
-botr_c = to_canvas_coords(canvas, botr)
-oc = canvas.create_oval(topl_c.x,topl_c.y, botr_c.x,botr_c.y, fill="red" )
-input()
-u1_test = Vec(1,2)
-#u2_test = Vec(2,4)
-move_oval_to(oc, u1_test, canvas)
-input() """
-
-#######################################
-### NB. Task 9 is done in model.py. ###
-#######################################
-
-# Task (10/12): Define a new function 
-    
-
-# Task (11/12): Define a new function 
-
-# Task (12/12): Define a function simulation_loop(f, timestep, particles)
