@@ -42,6 +42,7 @@ class Particle:
 		self.position = position
 		self.velocity = velocity
 		self.radius = radius
+		self.status = True
 
 
 
@@ -56,6 +57,41 @@ class Particle:
 		bottom_right = Vec(self.position.x + self.radius, self.position.y - self.radius)
 		return (top_left, bottom_right)
 
+class Spring:
+	def __init__(self, particle_1, particle_2, length_0, k):
+		self.particle_1 = particle_1
+		self.particle_2 = particle_2
+		self.length_0 = length_0
+		self.k = k
+
+	def get_spring_length(self):
+		x1 = self.particle_1.position
+		x2 = self.particle_2.position
+		r = (x1-x2).norm()
+		return r
+
+
+	def apply_springforce(self, dt):
+		x1 = self.particle_1.position
+		x2 = self.particle_2.position
+		r = (x1-x2).norm()
+		x = r - self.length_0
+		force = (-1)*self.k*x*(1/r)*(x1-x2)
+		self.particle_1.apply_force(dt, force)
+		self.particle_2.apply_force(dt, (-1*force))
+
+	def capture_particles(self, particles):
+		x1 = self.particle_1.position
+		x2 = self.particle_2.position
+		midpoint = (1/2)*(x1 + x2)
+		normal_vector = Vec((x1 - x2).x, (-1)*(x1 - x2).y)
+		for particle in particles:
+			if particle != self.particle_1 and particle != self.particle_2:
+				distance = dot(particle.position - midpoint, normal_vector)
+				if abs(distance) <= 0.05:
+					particle.status = False
+					
+		
 def gravitational_force(dt, particles, G):
 	for particle_1 in particles:
 		force = Vec(0,0)
