@@ -1,3 +1,8 @@
+#This is the demo for a game, the goal of it is that one person controls the pink cell by 
+#using the arrow keys and the purple cell by using wasd and together they should capture the
+#blue particles as quickly as possible. It is very much a demo and doesn't play too well but it 
+#is meant to be a display of a concept
+
 from view import *
 import math
 
@@ -12,19 +17,10 @@ for i in range(n):
     vel = -1 * u 
     particles.append(Particle(1,pos,vel,0.5))
 
-def no_force(dt,particles):
-    pass
-
 def combined_walls(dt, particles):
-    k = 125
-    #left, top, right, bottom
-    a = [Vec(-2,0), Vec(0,2), Vec(2,0),  Vec(0,-2)]
-    n = [Vec(2,0),  Vec(0,-2), Vec(-2,0), Vec(0,2)]
-
-    """  a_left,n_left = Vec(-8,0), Vec(2,0)
-    a_top,n_top = Vec(0,8), Vec(0,-2)
-    a_right,n_right = Vec(8,0), Vec(-2,0)
-    a_bottom,n_bottom = Vec(0,-8), Vec(0,2) """
+    k = 30
+    a = [Vec(-1,0), Vec(0,1), Vec(1,0),  Vec(0,-1)]
+    n = [Vec(1,0),  Vec(0,-1), Vec(-1,0), Vec(0,1)]
 
     for i in range(4):
         wall_force(dt, particles, k, n[i], a[i])
@@ -32,19 +28,19 @@ def combined_walls(dt, particles):
 
 
 def move_up(dt, particle):
-  acceleration = Vec(0,4000)
+  acceleration = Vec(0,800)
   particle.apply_force(dt, acceleration)
 
 def move_down(dt, particle):
-  acceleration = Vec(0,-4000)
+  acceleration = Vec(0,-800)
   particle.apply_force(dt, acceleration) 
 
 def move_left(dt, particle):
-  acc = Vec(-4000, 0)
+  acc = Vec(-800, 0)
   particle.apply_force(dt, acc)
 
 def move_right(dt, particle):
-  acc = Vec(4000, 0)
+  acc = Vec(800, 0)
   particle.apply_force(dt, acc)
 
 def onKey(event):
@@ -52,10 +48,7 @@ def onKey(event):
   lastPressedKey = event.keysym
 
 def key_handler(dt, particles):
-    collision(dt, particles, 50000000)
-    combined_walls(dt, particles)
-    gravitational_force(dt,particles,150)
-
+    combined_walls(dt,particles)
     movement = {'Up': move_up,
                 'Down': move_down, 
                 'Right': move_right, 
@@ -78,6 +71,6 @@ def key_handler(dt, particles):
 
 root.bind_all("<Key>", onKey)
 
-simulation_loop(key_handler, 0.00010, particles)
+simulation_loop(key_handler, 0.00010, particles, "game")
 
 

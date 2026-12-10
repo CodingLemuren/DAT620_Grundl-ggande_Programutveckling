@@ -48,7 +48,7 @@ class Particle:
 		self.position = (dt*self.velocity + self.position)
 
 	def apply_force(self, dt, f):
-		self.velocity = dt*((1/self.mass)*f) + self.velocity
+			self.velocity = dt*((1/self.mass)*f) + self.velocity
 
 	def bounding_box(self):
 		top_left = Vec(self.position.x - self.radius, self.position.y + self.radius)
