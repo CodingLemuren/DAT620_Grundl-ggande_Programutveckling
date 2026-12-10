@@ -3,10 +3,6 @@ from model import *
 import time
 # from experiment_game import *
 
-
-# Task (7/12): Draw on canvas
-
-# Task (8/12): Define a new function 
 def to_canvas_coords(canvas, u):
     canvas_u = (canvas.winfo_reqheight()/20)*(u)
     canvas_u.y = (-1)*canvas_u.y + (canvas.winfo_reqheight()/2)
@@ -27,7 +23,8 @@ def create_line(canvas, spring):
     line = canvas.create_line(spring.particle_1.position.x, spring.particle_1.position.y,
                     spring.particle_2.position.x, spring.particle_2.position.y, width=5)
     return line
-   
+
+
 
 def simulation_loop(f, timestep, particles):
     ovals = []
@@ -44,22 +41,26 @@ def simulation_loop(f, timestep, particles):
     line = create_line(canvas, test_spring)
     previous_time = time.time()
 
+
     while True:
 
         #Forces are applied
         f(timestep, particles)
-        # test_spring.apply_springforce(timestep)
+        test_spring.apply_springforce(timestep)
 
         # #Springs check if they should "Capture" any particles
-        # test_spring.capture_particles(particles)
+        test_spring.capture_particles(particles)
 
         # collision(timestep,particles,x)
         # gravitational_force(timestep,particles,150)
         for i, particle in enumerate(particles):
+            particle.inertial_move(timestep)
             if not particle.status:
                 particles.remove(particle)
-            particle.inertial_move(timestep)
-            move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])
+                canvas.delete(ovals[i])
+                del ovals[i]
+            else:
+                move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])
 
         
         
@@ -78,7 +79,6 @@ def simulation_loop(f, timestep, particles):
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
-
 
 
 """ for n in range(5):
