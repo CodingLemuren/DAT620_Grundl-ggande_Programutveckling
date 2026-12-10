@@ -30,7 +30,7 @@ class Vec:
 	def get_coords(self):
 		return self.x, self.y
 
-def dot(u, v):
+def dot(u: Vec, v):
 	prod = u.x*v.x + u.y*v.y
 	return prod
 
@@ -43,8 +43,6 @@ class Particle:
 		self.velocity = velocity
 		self.radius = radius
 		self.status = True
-
-
 
 	def inertial_move(self, dt):
 		self.position = (dt*self.velocity + self.position)
@@ -127,3 +125,4 @@ def wall_force(dt, particles, k, n, a):
 		force = -1*k*d*n
 		if d < 0:
 			particle.apply_force(dt, force)
+

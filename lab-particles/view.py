@@ -1,7 +1,7 @@
 from tkinter import *
 from model import * 
 import time
-
+# from experiment_game import *
 
 
 # Task (7/12): Draw on canvas
@@ -48,13 +48,13 @@ def simulation_loop(f, timestep, particles):
 
         #Forces are applied
         f(timestep, particles)
-        gravitational_force(timestep,particles,150)
-        collision(timestep,particles,50000000)
-        test_spring.apply_springforce(timestep)
+        # test_spring.apply_springforce(timestep)
 
-        #Springs check if they should "Capture" any particles
-        test_spring.capture_particles(particles)
+        # #Springs check if they should "Capture" any particles
+        # test_spring.capture_particles(particles)
 
+        # collision(timestep,particles,x)
+        # gravitational_force(timestep,particles,150)
         for i, particle in enumerate(particles):
             if not particle.status:
                 particles.remove(particle)
@@ -78,6 +78,7 @@ def simulation_loop(f, timestep, particles):
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
+
 
 
 """ for n in range(5):
