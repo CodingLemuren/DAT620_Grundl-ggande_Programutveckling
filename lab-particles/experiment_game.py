@@ -29,18 +29,22 @@ def combined_walls(dt, particles):
 
 def move_up(dt, particle):
   force = Vec(0,300000)
+  particle.velocity = 0.20 * particle.velocity
   particle.apply_force(dt, force)
 
 def move_down(dt, particle):
   force = Vec(0,-300000)
+  particle.velocity = 0.20 * particle.velocity
   particle.apply_force(dt, force) 
 
 def move_left(dt, particle):
   force = Vec(-300000, 0)
+  particle.velocity = 0.20 * particle.velocity
   particle.apply_force(dt, force)
 
 def move_right(dt, particle):
   force = Vec(300000, 0)
+  particle.velocity = 0.20 *  particle.velocity
   particle.apply_force(dt, force)
 
 def onKey(event):
