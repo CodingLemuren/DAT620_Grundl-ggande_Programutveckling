@@ -6,7 +6,7 @@
 from view import *
 import math
 
-lastPressedKey = 'None'
+lastPressedKey = None
 
 n = 20
 particles = []
@@ -28,19 +28,19 @@ def combined_walls(dt, particles):
 
 
 def move_up(dt, particle):
-  acceleration = Vec(0,800)
+  acceleration = Vec(0,8000)
   particle.apply_force(dt, acceleration)
 
 def move_down(dt, particle):
-  acceleration = Vec(0,-800)
+  acceleration = Vec(0,-8000)
   particle.apply_force(dt, acceleration) 
 
 def move_left(dt, particle):
-  acc = Vec(-800, 0)
+  acc = Vec(-8000, 0)
   particle.apply_force(dt, acc)
 
 def move_right(dt, particle):
-  acc = Vec(800, 0)
+  acc = Vec(8000, 0)
   particle.apply_force(dt, acc)
 
 def onKey(event):
@@ -61,13 +61,15 @@ def key_handler(dt, particles):
     right_hand = ['Up', 'Down', 'Left', 'Right']
     left_hand = ['w', 's', 'a', 'd']
 
-    if lastPressedKey != 'None':
-      if lastPressedKey in right_hand or left_hand:
+    global lastPressedKey
+    if lastPressedKey != None:
+      if lastPressedKey in right_hand or lastPressedKey in left_hand:
         if lastPressedKey in right_hand:
           args = (dt, particles[-1])
         elif lastPressedKey in left_hand:
           args = (dt, particles[-2])
         movement[lastPressedKey](*args)
+      lastPressedKey = None
 
 root.bind_all("<Key>", onKey)
 
