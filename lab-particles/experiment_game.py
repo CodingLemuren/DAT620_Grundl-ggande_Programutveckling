@@ -28,20 +28,20 @@ def combined_walls(dt, particles):
 
 
 def move_up(dt, particle):
-  acceleration = Vec(0,8000)
-  particle.apply_force(dt, acceleration)
+  force = Vec(0,300000)
+  particle.apply_force(dt, force)
 
 def move_down(dt, particle):
-  acceleration = Vec(0,-8000)
-  particle.apply_force(dt, acceleration) 
+  force = Vec(0,-300000)
+  particle.apply_force(dt, force) 
 
 def move_left(dt, particle):
-  acc = Vec(-8000, 0)
-  particle.apply_force(dt, acc)
+  force = Vec(-300000, 0)
+  particle.apply_force(dt, force)
 
 def move_right(dt, particle):
-  acc = Vec(8000, 0)
-  particle.apply_force(dt, acc)
+  force = Vec(300000, 0)
+  particle.apply_force(dt, force)
 
 def onKey(event):
   global lastPressedKey
@@ -68,8 +68,8 @@ def key_handler(dt, particles):
           args = (dt, particles[-1])
         elif lastPressedKey in left_hand:
           args = (dt, particles[-2])
-        movement[lastPressedKey](*args)
-      lastPressedKey = None
+        movement[lastPressedKey](*args) #ends up as a func call: move_<dir>(dt, particles[-2])
+      lastPressedKey = None 
 
 root.bind_all("<Key>", onKey)
 

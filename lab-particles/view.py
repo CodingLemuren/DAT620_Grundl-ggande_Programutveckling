@@ -43,7 +43,6 @@ def simulation_loop(f, timestep, particles, experiment):
     line = create_line(canvas, spring)
     previous_time = time.time()
 
-
     while True:
 
         #Forces are applied
@@ -66,8 +65,10 @@ def simulation_loop(f, timestep, particles, experiment):
             else:
                 move_oval_to(canvas, ovals[i], particle.bounding_box()[0],  particle.bounding_box()[1])
 
-        
-        
+            global count
+            if len(particles) == 2 and count < 1000:
+                count += 1000
+
         s1_canvas = to_canvas_coords(canvas, spring.particle_1.position)
         s2_canvas = to_canvas_coords(canvas, spring.particle_2.position)
         canvas.coords(line, s1_canvas.x, s1_canvas.y, s2_canvas.x, s2_canvas.y)
@@ -79,6 +80,23 @@ def simulation_loop(f, timestep, particles, experiment):
             previous_time = current_time
 
 
+
 root = Tk()
 canvas = Canvas(root, bg="white", width=800, height=600)
 canvas.pack()
+
+count = 0
+
+counter_text = canvas.create_text(400, 50, font=("Arial", 60), fill="black")
+
+def counter():
+    global count
+    canvas.itemconfig(counter_text, text=str(count))
+    if  count < 1000:
+        count += 1
+        root.after(1000, counter)
+    else:
+        canvas.itemconfig(counter_text, font=("Arial", 32), text=f"You won!! Your final time is {count-1001} seconds")
+
+counter()
+
